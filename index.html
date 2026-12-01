@@ -30,7 +30,17 @@
     <link href="Stylesheet.css" rel="stylesheet" />
     <link rel="icon" type="image/x-icon" href="Images/favicon.ico">
     <link rel="apple-touch-icon" href="Images/favicon.png">
-
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.17/dist/lenis.css">
+    <script src="https://unpkg.com/lenis@1.3.17/dist/lenis.min.js"></script>
+    <script>
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            new Lenis({
+                autoRaf: true,
+                anchors: { offset: -90 },
+                lerp: 0.1
+            });
+        }
+    </script>
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -277,9 +287,9 @@
                             <ul>
                                 <li data-i18n="skillPlatform1">Interfaces, sitios y aplicaciones web responsive.</li>
                                 <!--<li>HTML / CSS / JavaScript</li>
-                    <li>React</li>
-                    <li>Node.js</li>
-                    <li>WordPress</li>-->
+                                <li>React</li>
+                                <li>Node.js</li>
+                                <li>WordPress</li>-->
                             </ul>
                         </div>
                         <div class="skillgroup skillgroup-interactive" tabindex="0" data-skill="power">
@@ -287,9 +297,9 @@
                             <ul>
                                 <li data-i18n="skillPlatform2">Apps, automatizaciones y soluciones conectadas con Power Platform.</li>
                                 <!--<li>Power Apps</li>
-                    <li>Power Automate</li>
-                    <li>SharePoint</li>
-                    <li>SQL Server</li>-->
+                                <li>Power Automate</li>
+                                <li>SharePoint</li>
+                                <li>SQL Server</li>-->
                             </ul>
                         </div>
                         <div class="skillgroup skillgroup-interactive" tabindex="0" data-skill="design">
@@ -297,10 +307,10 @@
                             <ul>
                                 <li data-i18n="skillPlatform3">Interfaces y piezas visuales con foco en claridad y consistencia.</li>
                                 <!--<li>Illustrator</li>
-                    <li>Photoshop</li>
-                    <li>Figma</li>
-                    <li>InDesign</li>
-                    <li>Fireworks</li>-->
+                                <li>Photoshop</li>
+                                <li>Figma</li>
+                                <li>InDesign</li>
+                                <li>Fireworks</li>-->
                             </ul>
                         </div>
                     </div>
