@@ -599,7 +599,7 @@ const projects = [
     },
     {
         id: 7, cat: "web", thumb: "thumb-web-3", ref: "WEB-2026-11",
-        title: { es: "Clínica Nova | Salud integral (Plantilla)", en: "Nova Clinic | Comprehensive health (Template)" },
+        title: { es: "Clínica Nova | Salud integral", en: "Nova Clinic | Comprehensive health" },
         desc: { es: "Diseño y desarrollo web para una clínica de salud integral, creado para transmitir confianza, cercanía y facilitar el acceso de los pacientes a las distintas especialidades médicas. La arquitectura del sitio organiza de forma clara los servicios, el equipo profesional, guías útiles para la consulta, datos de ubicación y un formulario de solicitud de turnos, priorizando una navegación fluida, accesible y totalmente adaptable a dispositivos móviles.", en: "Web design and development for a comprehensive health clinic, created to convey trust, closeness and facilitate patient access to different medical specialties. The architecture of the site clearly organizes the services, the professional team, useful guides for consultation, location data and an appointment request form, prioritizing fluid, accessible navigation and fully adaptable to mobile devices." },
         tags: ["HTML", "JavaScript", "CSS", "Power Apps"],
         url: "https://pigi86.github.io/ClinicaNova/",
@@ -2315,6 +2315,19 @@ inputsRequired.forEach(input => {
 
     function normalize(id) { id = String(id).split('/')[0]; return id === 'top' ? 'hero' : id; }
 
+    // Sube al inicio de la página con una animación fluida.
+    // Con Lenis activo hay que moverlo a él: un window.scrollTo nativo deja pendiente su animación interna.
+    // Sin Lenis se usa el scroll nativo, que es instantáneo si el usuario pidió "reducir movimiento".
+    var TOP_SCROLL_DURATION = 0.9; // segundos: más alto = más lento, más bajo = más rápido
+    function scrollToTop() {
+        if (window.lenis && typeof window.lenis.scrollTo === 'function') {
+            window.lenis.scrollTo(0, { duration: TOP_SCROLL_DURATION, force: true });
+        } else {
+            var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
+        }
+    }
+
     function show(key, scrollTop) {
         if (!routes[key]) return false;
         if (current !== key) {
@@ -2330,7 +2343,7 @@ inputsRequired.forEach(input => {
             // El layout cambió: avisa a lo que depende del tamaño (canvas 3D, barra de progreso)
             requestAnimationFrame(function () { window.dispatchEvent(new Event('resize')); });
         }
-        if (scrollTop) window.scrollTo({ top: 0, behavior: 'instant' });
+        if (scrollTop) scrollToTop();
         return true;
     }
 
